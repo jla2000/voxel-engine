@@ -1,9 +1,9 @@
 use std::sync::Arc;
 
 use wgpu::{
-    Device, DeviceDescriptor, ExperimentalFeatures, Features, Limits, MemoryHints, PowerPreference,
-    PresentMode, Queue, RequestAdapterOptions, Surface, SurfaceConfiguration, SurfaceError,
-    TextureUsages, Trace,
+    Backends, Device, DeviceDescriptor, ExperimentalFeatures, Features, Instance,
+    InstanceDescriptor, Limits, MemoryHints, PowerPreference, PresentMode, Queue,
+    RequestAdapterOptions, Surface, SurfaceConfiguration, SurfaceError, TextureUsages, Trace,
 };
 use winit::{
     event::WindowEvent,
@@ -33,7 +33,10 @@ struct App(Option<State>);
 
 impl winit::application::ApplicationHandler for App {
     fn resumed(&mut self, event_loop: &ActiveEventLoop) {
-        let instance = wgpu::Instance::new(&wgpu::InstanceDescriptor::default());
+        let instance = Instance::new(&InstanceDescriptor {
+            backends: Backends::all(),
+            ..Default::default()
+        });
 
         let window = Arc::new(
             event_loop
