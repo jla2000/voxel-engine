@@ -13,8 +13,11 @@ jobs:
       with:
         nix_path: nixpkgs=channel:nixos-unstable
     - run: nix flake check
+    - run: nix develop -c cargo build
     - run: nix develop .#windows -c cargo build --target x86_64-pc-windows-gnu --release
     - uses: actions/upload-artifact@v4
       with:
-        path: target/x86_64-pc-windows-gnu/release/voxel-engine.exe
+        path: | 
+          ./target/release/voxel-engine
+          ./target/x86_64-pc-windows-gnu/release/voxel-engine.exe
 
